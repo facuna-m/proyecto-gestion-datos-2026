@@ -111,7 +111,12 @@ def main():
     shutil.rmtree(TRABAJO, ignore_errors=True)
     print(f'\nTodo listo en {(time.time() - inicio_total) / 60:.1f} min.')
     print('Notebooks ejecutados en salidas/; capa limpia en data/clean/; DW en data/dw/.')
-    print('Tablero: streamlit run dashboard/app.py')
+    # Mismo Python con el que se ejecutó este script (en Windows, con el lanzador py)
+    if os.name == 'nt':
+        python = f'py -{sys.version_info.major}.{sys.version_info.minor}'
+    else:
+        python = sys.executable
+    print(f'Para abrir el tablero: {python} -m streamlit run dashboard/app.py')
 
 
 if __name__ == '__main__':
