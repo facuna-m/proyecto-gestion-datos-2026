@@ -35,16 +35,16 @@ python -m pip install -r requirements.txt
 python reproducir.py
 ```
 
-Requiere Python 3.10 o superior (probado con Python 3.13). **En Windows (PowerShell)**, si `python` o `pip` no se reconocen, usar el lanzador `py`:
+Requiere **Python 3.10 a 3.13**: `ydata-profiling`, que usa el notebook 00, todavía no funciona con Python 3.14 o más nuevo (probado con 3.13).
+
+**En Windows (PowerShell)** se puede elegir la versión con el lanzador `py`. Si `py --version` muestra 3.14 o más, instalar 3.13 junto a la que ya está (`py install 3.13`, o desde [python.org](https://www.python.org/downloads/windows/) marcando **"Add python.exe to PATH"**) y usar:
 
 ```powershell
-py -m pip install -r requirements.txt
-py reproducir.py
+py -3.13 -m pip install -r requirements.txt
+py -3.13 reproducir.py
 ```
 
-Si `py` tampoco se reconoce, instalar Python desde [python.org](https://www.python.org/downloads/windows/) marcando **"Add python.exe to PATH"** y abrir una nueva ventana de PowerShell.
-
-`reproducir.py` ejecuta los notebooks 00 a 07 en orden: descarga los datos crudos en `data/raw/`, regenera la capa limpia (`data/clean/`) y el DW (`data/dw/`), deja los notebooks ejecutados en `salidas/` y actualiza las copias que usa el tablero. No modifica los notebooks: solo cambia, en memoria, las rutas de Colab por las de esta carpeta. Tarda entre 10 y 30 minutos según la conexión (la primera vez descarga unos 600 MB). Después: `python -m streamlit run dashboard/app.py` (en Windows: `py -m streamlit run dashboard/app.py`).
+`reproducir.py` ejecuta los notebooks 00 a 07 en orden: descarga los datos crudos en `data/raw/`, regenera la capa limpia (`data/clean/`) y el DW (`data/dw/`), deja los notebooks ejecutados en `salidas/` y actualiza las copias que usa el tablero. No modifica los notebooks: solo cambia, en memoria, las rutas de Colab por las de esta carpeta. Tarda entre 10 y 30 minutos según la conexión (la primera vez descarga unos 600 MB). Después: `python -m streamlit run dashboard/app.py` (en Windows: `py -3.13 -m streamlit run dashboard/app.py`).
 
 ## Cómo reproducir todo desde cero (Google Colab)
 
