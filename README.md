@@ -31,11 +31,20 @@ Todos revisan el trabajo de todos: el Comité puede preguntar a cualquiera.
 ```bash
 git clone https://github.com/facuna-m/proyecto-gestion-datos-2026.git
 cd proyecto-gestion-datos-2026
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python reproducir.py
 ```
 
-`reproducir.py` ejecuta los notebooks 00 a 07 en orden: descarga los datos crudos en `data/raw/`, regenera la capa limpia (`data/clean/`) y el DW (`data/dw/`), deja los notebooks ejecutados en `salidas/` y actualiza las copias que usa el tablero. No modifica los notebooks: solo cambia, en memoria, las rutas de Colab por las de esta carpeta. Tarda entre 10 y 30 minutos según la conexión (la primera vez descarga unos 600 MB). Después: `streamlit run dashboard/app.py`.
+Requiere Python 3.10 a 3.12. **En Windows (PowerShell)**, si `python` o `pip` no se reconocen, usar el lanzador `py`:
+
+```powershell
+py -m pip install -r requirements.txt
+py reproducir.py
+```
+
+Si `py` tampoco se reconoce, instalar Python 3.12 desde [python.org](https://www.python.org/downloads/windows/) marcando **"Add python.exe to PATH"** y abrir una nueva ventana de PowerShell.
+
+`reproducir.py` ejecuta los notebooks 00 a 07 en orden: descarga los datos crudos en `data/raw/`, regenera la capa limpia (`data/clean/`) y el DW (`data/dw/`), deja los notebooks ejecutados en `salidas/` y actualiza las copias que usa el tablero. No modifica los notebooks: solo cambia, en memoria, las rutas de Colab por las de esta carpeta. Tarda entre 10 y 30 minutos según la conexión (la primera vez descarga unos 600 MB). Después: `python -m streamlit run dashboard/app.py` (en Windows: `py -m streamlit run dashboard/app.py`).
 
 ## Cómo reproducir todo desde cero (Google Colab)
 
@@ -49,7 +58,7 @@ python reproducir.py
    6. `05_fuentes_externas` · descarga Banco Mundial y OWID, cruce por ISO3, carga en el DW y respuestas P3 y P7.
    7. `06_segmentacion` · k-means sobre la forma de las curvas (P5).
    8. `07_proteccion_datos` · R6: Ley 19.628 y 21.719, celdas pequeñas y regla de supresión.
-3. **Tablero:** abrir https://sala-crisis-covid-ucsc.streamlit.app, o ejecutarlo localmente con `pip install -r dashboard/requirements.txt` y `streamlit run dashboard/app.py`. Si se regeneran los datos, copiar a `dashboard/` los archivos `serie_territorio`, `calidad_por_pais`, `vacunacion` y `segmentacion_paises` de `data/clean/`.
+3. **Tablero:** abrir https://sala-crisis-covid-ucsc.streamlit.app, o ejecutarlo localmente con `python -m pip install -r dashboard/requirements.txt` y `python -m streamlit run dashboard/app.py` (en Windows, `py` en lugar de `python`). Si se regeneran los datos, copiar a `dashboard/` los archivos `serie_territorio`, `calidad_por_pais`, `vacunacion` y `segmentacion_paises` de `data/clean/`.
 
 **Usar los datos ya procesados:** la capa limpia está en `data/clean/` y el DW en `data/dw/covid_dw.db.gz` (descomprimir con `gunzip covid_dw.db.gz`).
 
