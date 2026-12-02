@@ -14,5 +14,6 @@ Cada integrante es responsable de sus componentes según los roles del equipo (v
 ## Uso de herramientas de IA generativa
 
 Usamos Claude (Anthropic) como apoyo en la escritura de código, documentación e informes. Todo lo generado se ejecutó, se verificó con los datos y fue revisado por el responsable de cada componente.
+Para el video, usamos Claude para grabar la pantalla durante las demostraciones de los notebooks. El guion y las explicaciones fueron desarrolladas/grabadas por nosotros.
 
 > Recordatorio del enunciado: lo que no podamos explicar en la sesión del Comité se considera no realizado. Todos deben revisar y entender estos notebooks.
