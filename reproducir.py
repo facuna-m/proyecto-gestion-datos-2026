@@ -18,6 +18,7 @@ las rutas de Colab (Google Drive y /content) por las de esta carpeta.
 La primera vez descarga unos 600 MB; en total tarda entre 10 y 30 minutos según la conexión.
 """
 import gzip
+import os
 import shutil
 import sys
 import time
@@ -77,6 +78,8 @@ def ejecutar(nombre):
 
 
 def main():
+    # Los notebooks leen y escriben texto en UTF-8; en Windows Python usa otra codificación por defecto
+    os.environ.setdefault('PYTHONUTF8', '1')
     for carpeta in [TRABAJO, SALIDAS, RAIZ / 'data' / 'raw', RAIZ / 'data' / 'clean', RAIZ / 'data' / 'dw']:
         carpeta.mkdir(parents=True, exist_ok=True)
 

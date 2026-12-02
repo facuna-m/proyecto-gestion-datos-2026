@@ -5,6 +5,7 @@ requests
 matplotlib
 scikit-learn
 ydata-profiling
+setuptools<81   # ydata-profiling necesita pkg_resources, que setuptools 81+ ya no trae
 jupyter
 nbclient
 ipykernel

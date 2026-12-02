@@ -44,6 +44,8 @@ py -3.13 -m pip install -r requirements.txt
 py -3.13 reproducir.py
 ```
 
+Mientras corre es normal ver advertencias (`RuntimeWarning: Proactor event loop…`, `Kernel is running over TCP…`, `FutureWarning`): no afectan el resultado. Si algo falla, el script se detiene con `ERROR en <notebook>` y deja ese notebook en `salidas/`.
+
 `reproducir.py` ejecuta los notebooks 00 a 07 en orden: descarga los datos crudos en `data/raw/`, regenera la capa limpia (`data/clean/`) y el DW (`data/dw/`), deja los notebooks ejecutados en `salidas/` y actualiza las copias que usa el tablero. No modifica los notebooks: solo cambia, en memoria, las rutas de Colab por las de esta carpeta. Tarda entre 10 y 30 minutos según la conexión (la primera vez descarga unos 600 MB). Después: `python -m streamlit run dashboard/app.py` (en Windows: `py -3.13 -m streamlit run dashboard/app.py`).
 
 ## Cómo reproducir todo desde cero (Google Colab)
